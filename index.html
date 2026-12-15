@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Thinkbyte Tech — Restaurant POS, Coffee POS and Express Invoice software in Salalah, Oman. Setup with training OMR 80, yearly renewal OMR 30, lifetime OMR 200." />
+<link rel="icon" href="data:," />
+<title>Thinkbyte Tech — POS &amp; Billing Software, Salalah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0b2239; --navy-2:#12314f; --ink:#1c2f42; --muted:#5b7186;
+    --orange:#ff6b1a; --orange-dark:#e4530a; --orange-tint:#fff1e7;
+    --teal:#0a9b8e; --teal-dark:#07776d; --teal-tint:#e3f4f1;
+    --bg:#f5faf9; --card:#ffffff; --line:#dce9e7;
+    --wa:#1faa55; --wa-dark:#178544;
+    --radius:20px;
+    --shadow:0 18px 40px -18px rgba(11,34,57,.25);
+    --shadow-sm:0 8px 24px -12px rgba(11,34,57,.22);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+    font-size:16.5px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Sora","IBM Plex Sans Arabic",sans-serif;color:var(--navy);line-height:1.15;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .ar{font-family:"IBM Plex Sans Arabic",sans-serif}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  button,[role="button"],summary{min-height:2.25rem}
+  :focus-visible{outline:3px solid rgba(255,107,26,.55);outline-offset:2px;border-radius:6px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--orange) 0%,#ff8a3d 45%,var(--teal) 130%);
+    box-shadow:0 8px 18px -8px rgba(255,107,26,.7);
+  }
+  .brand-name{font-family:"Sora",sans-serif;font-weight:800;font-size:1.14rem;color:var(--navy);line-height:1.1}
+  .brand-sub{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dark)}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--navy-2);padding:8px 2px}
+  .nav-links a:hover{color:var(--orange-dark)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-weight:700;font-size:.98rem;text-decoration:none;border-radius:999px;
+    padding:13px 24px;border:2px solid transparent;cursor:pointer;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn svg{flex:none}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 24px -12px rgba(31,170,85,.8)}
+  .btn-wa:hover{background:var(--wa-dark)}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 12px 24px -12px rgba(255,107,26,.8)}
+  .btn-orange:hover{background:var(--orange-dark)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--navy)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .btn-nav{padding:10px 20px;font-size:.92rem}
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(560px 380px at 88% -60px,rgba(10,155,142,.20),transparent 65%),
+    radial-gradient(620px 420px at -120px 30%,rgba(255,107,26,.16),transparent 65%),
+    linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:var(--teal-tint);color:var(--teal-dark);
+    font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  h1{font-size:clamp(2.15rem,4.6vw,3.35rem);font-weight:800;letter-spacing:-.015em}
+  h1 .hl-orange{color:var(--orange-dark)}
+  h1 .hl-teal{color:var(--teal-dark)}
+  .hero-ar{font-size:1.12rem;color:var(--navy-2);margin-top:14px;font-weight:500}
+  .hero-lead{color:var(--muted);font-size:1.08rem;margin-top:12px;max-width:34rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding:0;list-style:none}
+  .hero-points li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.93rem;color:var(--navy-2)}
+  .hero-points svg{color:var(--teal);flex:none}
+
+  /* POS terminal mockup */
+  .pos-stage{position:relative}
+  .pos-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .pos-tab{
+    font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;
+    padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy-2);
+  }
+  .pos-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .pos{
+    background:var(--navy);border-radius:22px;padding:12px;box-shadow:var(--shadow);
+  }
+  .pos-screen{background:#f7fbfa;border-radius:14px;overflow:hidden}
+  .pos-top{
+    display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);
+  }
+  .pos-top .lights{display:flex;gap:6px}
+  .pos-top .lights span{width:10px;height:10px;border-radius:50%}
+  .pos-title{font-family:"Sora",sans-serif;font-weight:700;color:var(--navy);font-size:.98rem}
+  .pos-badge{margin-left:auto;font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:var(--orange-tint);color:var(--orange-dark)}
+  .pos-body{display:grid;grid-template-columns:1.35fr 1fr;min-height:300px}
+  .pos-menu{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+  .pos-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .pos-item .n{font-weight:700;font-size:.86rem;color:var(--navy);line-height:1.3}
+  .pos-item .p{font-size:.8rem;color:var(--teal-dark);font-weight:700;margin-top:3px}
+  .pos-order{background:#fff;border-left:1px solid var(--line);padding:14px;display:flex;flex-direction:column}
+  .pos-order h4{margin:0 0 10px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:"Plus Jakarta Sans",sans-serif}
+  .pos-line{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .pos-line b{color:var(--navy);font-weight:700;white-space:nowrap}
+  .pos-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:12px}
+  .pos-total .t{font-size:.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .pos-total .v{font-family:"Sora",sans-serif;font-weight:800;font-size:1.28rem;color:var(--navy)}
+  .pos-pay{margin-top:10px;background:var(--orange);color:#fff;text-align:center;font-weight:800;border-radius:11px;padding:11px;font-size:.92rem}
+  .chip{
+    position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border-radius:13px;
+    padding:9px 14px;font-size:.82rem;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);
+    border:1px solid var(--line);white-space:nowrap;
+  }
+  .chip svg{flex:none}
+  .chip-kot{top:64px;right:-14px;color:var(--navy)}
+  .chip-kot svg{color:var(--orange)}
+  .chip-qr{bottom:96px;left:-22px}
+  .chip-qr svg{color:var(--teal-dark)}
+  .chip-wa{bottom:-16px;right:26px}
+  .chip-wa svg{color:var(--wa)}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0}
+  .sec-head{max-width:44rem;margin-bottom:42px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-kicker{font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-dark);margin-bottom:12px}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:800;letter-spacing:-.01em}
+  .sec-head .ar-sub{color:var(--teal-dark);font-weight:600;margin-top:8px;font-size:1.02rem}
+  .sec-head p.lead{color:var(--muted);margin-top:12px;font-size:1.04rem}
+
+  /* products */
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .product{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+  }
+  .product-visual{padding:22px 22px 0}
+  .mini{
+    border-radius:14px;padding:16px;min-height:158px;position:relative;overflow:hidden;
+  }
+  .mini-restaurant{background:linear-gradient(140deg,#ff7a2f,#ff5c0a)}
+  .mini-coffee{background:linear-gradient(140deg,#0db3a2,#07776d)}
+  .mini-invoice{background:linear-gradient(140deg,#17456e,#0b2239)}
+  .mini-label{color:rgba(255,255,255,.85);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+  .tables{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .table-cell{
+    background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);color:#fff;
+    border-radius:10px;text-align:center;padding:9px 2px;font-weight:800;font-size:.85rem;
+  }
+  .table-cell.busy{background:#fff;color:var(--orange-dark);border-color:#fff}
+  .table-cell small{display:block;font-size:.62rem;font-weight:700;opacity:.85}
+  .queue{display:flex;flex-direction:column;gap:8px}
+  .queue-row{
+    display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);
+    border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 12px;color:#fff;
+    font-size:.85rem;font-weight:700;
+  }
+  .queue-row .st{margin-left:auto;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.22)}
+  .queue-row .st.ready{background:#fff;color:var(--teal-dark)}
+  .invoice-lines{background:#fff;border-radius:10px;padding:13px 15px}
+  .invoice-lines .row{display:flex;justify-content:space-between;font-size:.83rem;padding:4px 0;color:var(--ink)}
+  .invoice-lines .row b{color:var(--navy)}
+  .invoice-lines .row.total{border-top:1.5px dashed var(--line);margin-top:6px;padding-top:8px;font-weight:800}
+  .invoice-lines .vat{color:var(--teal-dark);font-weight:700}
+  .product-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .product-body h3{font-size:1.32rem;font-weight:800}
+  .product-for{color:var(--teal-dark);font-weight:700;font-size:.9rem;margin-top:4px}
+  .product-desc{color:var(--muted);font-size:.97rem;margin-top:10px}
+  .feat{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+  .feat li{display:flex;gap:10px;font-size:.95rem;font-weight:500;color:var(--ink)}
+  .feat svg{flex:none;margin-top:3px}
+  .product .feat svg{color:var(--orange)}
+  .product:nth-child(2) .feat svg{color:var(--teal)}
+  .product:nth-child(3) .feat svg{color:var(--navy-2)}
+  .product-actions{margin-top:auto;padding-top:24px;display:grid;gap:10px}
+  .product-actions .btn{width:100%}
+  .price-note{text-align:center;font-size:.86rem;color:var(--muted);font-weight:600}
+  .price-note b{color:var(--navy)}
+
+  /* why strip */
+  .why{background:var(--navy);color:#dbe7f2}
+  .why h2{color:#fff}
+  .why .sec-kicker{color:#ffb287}
+  .why .lead{color:#a9bfd2}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .why-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px 22px}
+  .why-icon{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:15px;
+    background:rgba(255,107,26,.18);color:#ffa26b;
+  }
+  .why-item:nth-child(even) .why-icon{background:rgba(10,155,142,.22);color:#4fd8c8}
+  .why-item h3{color:#fff;font-size:1.05rem;margin-bottom:7px}
+  .why-item p{font-size:.93rem;color:#a9bfd2}
+
+  /* pricing */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;max-width:980px;margin:0 auto}
+  .plan{
+    background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:30px 28px;display:flex;flex-direction:column;position:relative;
+  }
+  .plan.featured{border-color:var(--orange);box-shadow:0 22px 44px -20px rgba(255,107,26,.45)}
+  .plan-tag{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    background:var(--orange);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.08em;
+    padding:5px 14px;border-radius:999px;text-transform:uppercase;white-space:nowrap;
+  }
+  .plan h3{font-size:1.08rem;font-weight:700}
+  .plan .ar-name{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .plan-price{display:flex;align-items:baseline;gap:7px;margin:18px 0 4px}
+  .plan-price .cur{font-weight:800;color:var(--teal-dark);font-size:.95rem}
+  .plan-price .amt{font-family:"Sora",sans-serif;font-weight:800;font-size:2.7rem;color:var(--navy);line-height:1}
+  .plan-price .per{color:var(--muted);font-weight:600;font-size:.92rem}
+  .plan-desc{color:var(--muted);font-size:.95rem}
+  .plan .feat{margin-top:20px}
+  .plan .feat svg{color:var(--teal)}
+  .plan .btn{margin-top:auto;width:100%}
+  .plan .feat{margin-bottom:24px}
+  .visit-note{
+    max-width:980px;margin:26px auto 0;background:var(--teal-tint);border:1px solid #bfe6df;
+    border-radius:16px;padding:18px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  }
+  .visit-note svg{color:var(--teal-dark);flex:none}
+  .visit-note p{font-size:.97rem;color:var(--navy-2)}
+  .visit-note b{color:var(--navy)}
+  .visit-note .amt{margin-left:auto;font-family:"Sora",sans-serif;font-weight:800;font-size:1.3rem;color:var(--teal-dark);white-space:nowrap}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;position:relative}
+  .step-num{
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Sora",sans-serif;font-weight:800;color:#fff;background:var(--teal);margin-bottom:15px;
+  }
+  .step:nth-child(odd) .step-num{background:var(--orange)}
+  .step h3{font-size:1.04rem;margin-bottom:7px}
+  .step p{font-size:.93rem;color:var(--muted)}
+
+  /* faq */
+  .faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 22px}
+  .faq summary{
+    cursor:pointer;font-weight:700;color:var(--navy);padding:15px 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{flex:none;color:var(--orange-dark);transition:transform .2s ease}
+  .faq details[open] summary .plus{transform:rotate(45deg)}
+  .faq details p{color:var(--muted);font-size:.96rem;padding:0 0 18px}
+
+  /* final cta */
+  .cta-panel{
+    border-radius:28px;padding:56px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;
+    background:
+      radial-gradient(480px 300px at 110% -40px,rgba(255,138,61,.55),transparent 65%),
+      radial-gradient(480px 320px at -60px 115%,rgba(10,155,142,.6),transparent 65%),
+      linear-gradient(135deg,#12314f,#0b2239);
+  }
+  .cta-panel h2{color:#fff;font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800}
+  .cta-panel .ar-line{color:#9fdcd2;font-size:1.08rem;margin-top:10px}
+  .cta-panel p.sub{color:#c3d4e4;margin:14px auto 0;max-width:34rem}
+  .cta-panel .btn{margin-top:30px;font-size:1.05rem;padding:16px 34px}
+  .cta-number{margin-top:18px;font-weight:700;letter-spacing:.02em;color:#fff}
+  .cta-number span{color:#9fb6ca;font-weight:600}
+  .cta-number a{color:inherit;text-decoration:none;padding:8px 4px}
+  .cta-number a:hover{text-decoration:underline;text-underline-offset:4px}
+
+  footer{border-top:1px solid var(--line);background:#fff;padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center}
+  .foot p{color:var(--muted);font-size:.92rem}
+  .foot .right{margin-left:auto;display:flex;gap:24px;flex-wrap:wrap}
+  .foot a{font-weight:600;text-decoration:none;color:var(--navy-2);padding:6px 0}
+  .foot a:hover{color:var(--orange-dark)}
+
+  .wa-float{
+    position:fixed;right:18px;z-index:60;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;
+    display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(23,133,68,.75);
+    text-decoration:none;
+  }
+  .wa-float:hover{background:var(--wa-dark)}
+
+  .hero-wa-number{margin-top:16px;font-weight:700;color:var(--navy);font-size:1rem}
+  .hero-wa-number a{color:var(--wa-dark);text-decoration:none;padding:6px 2px;white-space:nowrap}
+  .hero-wa-number a:hover{text-decoration:underline;text-underline-offset:4px}
+  .hero-wa-number span{color:var(--muted);font-weight:600;font-size:.88rem}
+
+  /* WhatsApp sheet: shown on click because the host webview blocks wa.me */
+  .wa-sheet{
+    position:fixed;left:16px;right:16px;z-index:80;max-width:520px;margin:0 auto;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--navy);color:#e7f0f7;border-radius:22px;padding:24px 24px 20px;
+    box-shadow:0 28px 60px -18px rgba(11,34,57,.55);
+    transform:translateY(24px);opacity:0;pointer-events:none;visibility:hidden;
+    transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s;
+  }
+  .wa-sheet.show{transform:none;opacity:1;pointer-events:auto;visibility:visible;transition:transform .25s ease,opacity .25s ease}
+  .wa-sheet h2{color:#fff;font-size:1.22rem;padding-right:40px}
+  .wa-sheet .wa-ar{color:#9fdcd2;margin-top:3px;font-size:.98rem}
+  .wa-sheet .wa-num{
+    font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(1.45rem,6vw,1.9rem);
+    color:#fff;letter-spacing:.01em;margin:14px 0 4px;user-select:all;-webkit-user-select:all;
+  }
+  .wa-sheet .wa-status{color:#c9dcee;font-size:.96rem}
+  .wa-sheet .wa-status .ar{display:block;color:#9fdcd2;margin-top:2px}
+  .wa-sheet .wa-help{color:#93a9bd;font-size:.87rem;margin-top:12px}
+  .wa-sheet .wa-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .wa-sheet .wa-actions .btn{flex:1 1 auto;padding:13px 18px}
+  .wa-sheet .btn-copy{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+  .wa-sheet .btn-copy:hover{background:rgba(255,255,255,.18)}
+  .wa-close{
+    position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
+    border:none;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;
+    display:grid;place-items:center;font-size:1.05rem;line-height:1;
+  }
+  .wa-close:hover{background:rgba(255,255,255,.2)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:44px;padding-top:48px;padding-bottom:60px}
+    .products{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .pricing-grid{grid-template-columns:1fr;max-width:480px}
+    .chip-kot{right:2px}
+    .chip-qr{left:2px}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .nav{gap:12px}
+    .brand{gap:9px}
+    .brand-mark{width:38px;height:38px;border-radius:11px}
+    .brand-name{font-size:1rem;white-space:nowrap}
+    .brand-sub{font-size:.64rem;letter-spacing:.11em;white-space:nowrap}
+    .btn-nav{padding:10px 16px;white-space:nowrap}
+    section{padding:56px 0}
+    .why-grid,.steps{grid-template-columns:1fr}
+    .pos-body{grid-template-columns:1fr}
+    .pos-order{border-left:none;border-top:1px solid var(--line)}
+    .pos-menu{grid-template-columns:1fr 1fr}
+    .chip{display:none}
+    .cta-panel{padding:44px 24px}
+    .visit-note .amt{margin-left:0}
+    .foot .right{margin-left:0}
+    .hero-ctas .btn{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Thinkbyte Tech — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9.5l2.5 2L7 13.5M12.5 13.5H17"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Thinkbyte Tech</span><br />
+        <span class="brand-sub">Salalah · Oman</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#products">Products</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-wa btn-nav" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20details%20about%20your%20POS%20software." target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63Zm0-21.62C5.5.17.16 5.5.16 12.04c0 2.1.55 4.15 1.6 5.96L.06 24.25l6.4-1.68a11.85 11.85 0 0 0 5.57 1.42h.01c6.54 0 11.87-5.33 11.87-11.88C23.91 5.5 18.58.17 12.04.17Z"/></svg>
+      WhatsApp us
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> POS &amp; billing software · Salalah, Oman</span>
+        <h1>Run your restaurant, café or shop on <span class="hl-orange">smart POS</span> <span class="hl-teal">software</span></h1>
+        <p class="hero-ar ar" lang="ar" dir="rtl" style="text-align:left">برامج نقاط بيع وفوترة ذكية لمطعمك ومقهاك ومتجرك في صلالة</p>
+        <p class="hero-lead">Thinkbyte Tech builds fast, easy software for Omani businesses — table orders and kitchen printing for restaurants, role-based billing for cafés, and English/Arabic invoicing with stock and VAT for shops. Setup and training included, right here in Salalah.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20details%20about%20your%20POS%20software." target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63Zm0-21.62C5.5.17.16 5.5.16 12.04c0 2.1.55 4.15 1.6 5.96L.06 24.25l6.4-1.68a11.85 11.85 0 0 0 5.57 1.42h.01c6.54 0 11.87-5.33 11.87-11.88C23.91 5.5 18.58.17 12.04.17Z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#products">See the 3 products</a>
+        </div>
+        <p class="hero-wa-number">WhatsApp: <a href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20details%20about%20your%20POS%20software." target="_blank" rel="noopener noreferrer">+1 (763) 257-3857</a> <span>— tap to copy the number</span></p>
+        <ul class="hero-points">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Setup + training — OMR 80</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free live demo for every product</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> English / <span class="ar" lang="ar">العربية</span></li>
+        </ul>
+      </div>
+
+      <div class="pos-stage">
+        <div class="pos-tabs" role="tablist" aria-label="Preview each product">
+          <button class="pos-tab" role="tab" aria-selected="true" data-product="restaurant">Restaurant POS</button>
+          <button class="pos-tab" role="tab" aria-selected="false" data-product="coffee">Coffee POS</button>
+          <button class="pos-tab" role="tab" aria-selected="false" data-product="invoice">Express Invoice</button>
+        </div>
+        <div class="pos" aria-label="POS screen preview">
+          <div class="pos-screen">
+            <div class="pos-top">
+              <span class="lights" aria-hidden="true"><span style="background:#ff5c0a"></span><span style="background:#ffb020"></span><span style="background:#0a9b8e"></span></span>
+              <span class="pos-title" id="posTitle">Restaurant POS</span>
+              <span class="pos-badge" id="posBadge">TABLE 6 · DINE-IN</span>
+            </div>
+            <div class="pos-body">
+              <div class="pos-menu" id="posMenu"></div>
+              <div class="pos-order">
+                <h4 id="posOrderTitle">Current order</h4>
+                <div id="posLines"></div>
+                <div class="pos-total"><span class="t">Total</span><span class="v" id="posTotal">OMR 0.000</span></div>
+                <div class="pos-pay" id="posPay">Send to kitchen</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chip chip-kot" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          KOT auto-printed
+        </div>
+        <div class="chip chip-qr" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+          QR table ordering
+        </div>
+        <div class="chip chip-wa" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63Zm0-21.62C5.5.17.16 5.5.16 12.04c0 2.1.55 4.15 1.6 5.96L.06 24.25l6.4-1.68a11.85 11.85 0 0 0 5.57 1.42h.01c6.54 0 11.87-5.33 11.87-11.88C23.91 5.5 18.58.17 12.04.17Z"/></svg>
+          WhatsApp notification sent
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Our products</p>
+        <h2>Three tools, built for how you actually work</h2>
+        <p class="ar-sub ar" lang="ar">ثلاثة برامج مصممة لعملك اليومي</p>
+        <p class="lead">Try every product free in your browser first — no install, no payment. When you are ready, we set it up at your place in Salalah and train your staff.</p>
+      </div>
+
+      <div class="products">
+        <!-- Restaurant POS -->
+        <article class="product reveal">
+          <div class="product-visual">
+            <div class="mini mini-restaurant" aria-hidden="true">
+              <p class="mini-label">Tables · live floor</p>
+              <div class="tables">
+                <div class="table-cell busy">T1<small>OMR 14.5</small></div>
+                <div class="table-cell">T2<small>Free</small></div>
+                <div class="table-cell busy">T3<small>OMR 8.2</small></div>
+                <div class="table-cell">T4<small>Free</small></div>
+                <div class="table-cell">T5<small>Free</small></div>
+                <div class="table-cell busy">T6<small>OMR 21.0</small></div>
+                <div class="table-cell busy">T7<small>OMR 6.8</small></div>
+                <div class="table-cell">T8<small>Free</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3>Restaurant POS</h3>
+            <p class="product-for">For restaurants &amp; dining halls · <span class="ar" lang="ar">للمطاعم</span></p>
+            <p class="product-desc">Take table orders in seconds, send them straight to the kitchen, and let guests order from their own phones.</p>
+            <ul class="feat">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tables &amp; orders with a live floor view</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>KOT auto-printing to the kitchen</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>QR ordering — guests order from the table</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp notifications for new orders</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sound alerts so no order is missed</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Backup of your data, kept safe</li>
+            </ul>
+            <div class="product-actions">
+              <a class="btn btn-orange" href="https://ejaz-lang.github.io/-Restaurant-POS-Demo/" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5v15l13-7.5z"/></svg>
+                Try the live demo
+              </a>
+              <a class="btn btn-ghost" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20am%20interested%20in%20Restaurant%20POS.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+              <p class="price-note">Setup + training <b>OMR 80</b> · Lifetime <b>OMR 200</b></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Coffee POS -->
+        <article class="product reveal">
+          <div class="product-visual">
+            <div class="mini mini-coffee" aria-hidden="true">
+              <p class="mini-label">Kitchen flow · live queue</p>
+              <div class="queue">
+                <div class="queue-row">#104 · Flat white ×2<span class="st ready">READY</span></div>
+                <div class="queue-row">#105 · Karak tea, croissant<span class="st">BREWING</span></div>
+                <div class="queue-row">#106 · Spanish latte<span class="st">NEW</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3>Coffee POS</h3>
+            <p class="product-for">For cafés &amp; coffee shops · <span class="ar" lang="ar">للمقاهي</span></p>
+            <p class="product-desc">Fast counter billing with clear roles for every team member, from owner to waiter, and a clean end to every day.</p>
+            <ul class="feat">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Owner, Manager, Cashier &amp; Waiter roles</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kitchen flow — orders move step by step</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>End-of-day reports for the owner</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Barcode support for packaged items</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Quick billing at busy counter hours</li>
+            </ul>
+            <div class="product-actions">
+              <a class="btn btn-orange" href="https://ejaz-lang.github.io/coffee-pos-demo/" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5v15l13-7.5z"/></svg>
+                Try the live demo
+              </a>
+              <a class="btn btn-ghost" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20am%20interested%20in%20Coffee%20POS.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+              <p class="price-note">Setup + training <b>OMR 80</b> · Lifetime <b>OMR 200</b></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Express Invoice -->
+        <article class="product reveal">
+          <div class="product-visual">
+            <div class="mini mini-invoice" aria-hidden="true">
+              <p class="mini-label">Invoice · <span class="ar" lang="ar">فاتورة</span></p>
+              <div class="invoice-lines">
+                <div class="row"><span>Items × 12</span><b>OMR 46.500</b></div>
+                <div class="row"><span class="vat">VAT 5%</span><b>OMR 2.325</b></div>
+                <div class="row total"><span>Total · <span class="ar" lang="ar">المجموع</span></span><b>OMR 48.825</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="product-body">
+            <h3>Express Invoice</h3>
+            <p class="product-for">For shops &amp; trading businesses · <span class="ar" lang="ar">للمحلات</span></p>
+            <p class="product-desc">Fast billing and proper invoices in English and Arabic, with stock, purchases and VAT handled in one place.</p>
+            <ul class="feat">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fast billing POS &amp; clean invoices</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Stock and purchase management</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>VAT return reports, ready to file</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sales &amp; business reports</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>English / Arabic, works offline</li>
+            </ul>
+            <div class="product-actions">
+              <a class="btn btn-orange" href="https://ejaz-lang.github.io/express-invoice-demo/" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5v15l13-7.5z"/></svg>
+                Try the live demo
+              </a>
+              <a class="btn btn-ghost" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20am%20interested%20in%20Express%20Invoice.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+              <p class="price-note">Setup + training <b>OMR 80</b> · Lifetime <b>OMR 200</b></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Why Thinkbyte Tech</p>
+        <h2>Local setup, honest pricing, no surprises</h2>
+        <p class="lead">We are based in Salalah. We come to your shop, set everything up, and train your team until they are confident.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal">
+          <div class="why-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Based in Salalah</h3>
+          <p>Setup and training at your place in Salalah — no waiting on a faraway call centre.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5ZM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg></div>
+          <h3>Training included</h3>
+          <p>Your staff learn the system during setup, so day one runs smoothly.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+          <h3>One simple price</h3>
+          <p>Same clear pricing for every product — OMR 80 to start, OMR 30 a year, or OMR 200 for life.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
+          <h3>Easy WhatsApp contact</h3>
+          <p>Questions before or after setup? Message us on WhatsApp and talk to a real person.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="sec-kicker">Pricing</p>
+        <h2>Simple pricing for every product</h2>
+        <p class="ar-sub ar" lang="ar">أسعار واضحة وبسيطة</p>
+        <p class="lead">Restaurant POS, Coffee POS and Express Invoice all share the same pricing. Pick yearly, or pay once for lifetime.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan reveal">
+          <h3>First-time setup</h3>
+          <p class="ar-name ar" lang="ar">التركيب والتدريب</p>
+          <div class="plan-price"><span class="cur">OMR</span><span class="amt">80</span><span class="per">one time</span></div>
+          <p class="plan-desc">Everything you need to start selling with confidence.</p>
+          <ul class="feat">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Software setup at your shop</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Staff training included</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Menu / items configured for you</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20the%20OMR%2080%20setup%20with%20training.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Start with setup</a>
+        </div>
+
+        <div class="plan featured reveal">
+          <span class="plan-tag">Best value</span>
+          <h3>Lifetime</h3>
+          <p class="ar-name ar" lang="ar">مدى الحياة</p>
+          <div class="plan-price"><span class="cur">OMR</span><span class="amt">200</span><span class="per">pay once</span></div>
+          <p class="plan-desc">Pay once and never think about renewal again.</p>
+          <ul class="feat">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No yearly renewal fees</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Yours for the life of the business</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Setup &amp; training arranged on WhatsApp</li>
+          </ul>
+          <a class="btn btn-orange" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20the%20OMR%20200%20lifetime%20option.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Get lifetime</a>
+        </div>
+
+        <div class="plan reveal">
+          <h3>Yearly renewal</h3>
+          <p class="ar-name ar" lang="ar">التجديد السنوي</p>
+          <div class="plan-price"><span class="cur">OMR</span><span class="amt">30</span><span class="per">/ year</span></div>
+          <p class="plan-desc">Keep your software running year after year.</p>
+          <ul class="feat">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Renew once a year, nothing monthly</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Less than 100 baisa a day</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Switch to lifetime any time</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20please%20share%20details%20about%20the%20OMR%2030%20yearly%20renewal." target="_blank" rel="noopener noreferrer">Ask about renewal</a>
+        </div>
+      </div>
+
+      <div class="visit-note reveal">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p><b>Need an extra visit?</b> Additional on-site visit anywhere in Salalah — for extra training, changes or help — is a flat fee.</p>
+        <span class="amt">OMR 15 <span style="font-size:.85rem;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600">/ visit</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">How it works</p>
+        <h2>From demo to selling in four steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Try the free demo</h3>
+          <p>Open the live demo for your product and click around — it runs right in your browser.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3>Message us on WhatsApp</h3>
+          <p>Tell us about your restaurant, café or shop. We confirm the right product and price.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Setup &amp; training</h3>
+          <p>We set up the software at your place in Salalah and train your staff hands-on.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">4</div>
+          <h3>Start selling</h3>
+          <p>Take orders and bill customers from day one — renew yearly for OMR 30, or go lifetime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="sec-kicker">Questions</p>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>How much does it cost to start?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>First-time setup is OMR 80 for any product, and that includes training for your staff. After that, renewal is OMR 30 per year — or choose the lifetime option for OMR 200 and never renew again.</p>
+        </details>
+        <details class="reveal">
+          <summary>Can I try the software before paying?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Yes. Every product has a free live demo you can open in your browser — Restaurant POS, Coffee POS and Express Invoice. Use the demo buttons above, then message us on WhatsApp when you are ready.</p>
+        </details>
+        <details class="reveal">
+          <summary>Which product is right for my business?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Restaurants with tables and a kitchen: Restaurant POS. Cafés and coffee shops with counter billing and staff roles: Coffee POS. Shops and trading businesses that need invoices, stock and VAT: Express Invoice. Not sure? Ask us on WhatsApp.</p>
+        </details>
+        <details class="reveal">
+          <summary>Does it support Arabic?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Express Invoice works in English and Arabic and runs offline, so billing never stops. Message us on WhatsApp for details about language options for the POS products.</p>
+        </details>
+        <details class="reveal">
+          <summary>What if I need help after setup?<svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Message us on WhatsApp any time. If you need us at your shop again — extra training or changes — an additional visit in Salalah is OMR 15.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="cta-panel reveal">
+        <h2>Ready to make billing easy?</h2>
+        <p class="ar-line ar" lang="ar">تواصل معنا على واتساب اليوم</p>
+        <p class="sub">Message Thinkbyte Tech on WhatsApp, tell us about your business, and we will help you pick the right product — setup and training included for OMR 80.</p>
+        <a class="btn btn-wa" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20details%20about%20your%20POS%20software." target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63Zm0-21.62C5.5.17.16 5.5.16 12.04c0 2.1.55 4.15 1.6 5.96L.06 24.25l6.4-1.68a11.85 11.85 0 0 0 5.57 1.42h.01c6.54 0 11.87-5.33 11.87-11.88C23.91 5.5 18.58.17 12.04.17Z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <p class="cta-number"><a href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20details%20about%20your%20POS%20software." target="_blank" rel="noopener noreferrer"><span>WhatsApp</span> +1 (763) 257-3857</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><strong style="color:var(--navy)">Thinkbyte Tech</strong> · POS &amp; billing software · Salalah, Oman</p>
+    <div class="right">
+      <a href="#products">Products</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20details%20about%20your%20POS%20software." target="_blank" rel="noopener noreferrer">WhatsApp +1 (763) 257-3857</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/17632573857?text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20details%20about%20your%20POS%20software." target="_blank" rel="noopener noreferrer" aria-label="Chat with Thinkbyte Tech on WhatsApp">
+  <svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63Zm0-21.62C5.5.17.16 5.5.16 12.04c0 2.1.55 4.15 1.6 5.96L.06 24.25l6.4-1.68a11.85 11.85 0 0 0 5.57 1.42h.01c6.54 0 11.87-5.33 11.87-11.88C23.91 5.5 18.58.17 12.04.17Z"/></svg>
+</a>
+
+<div class="wa-sheet" id="waSheet" role="dialog" aria-labelledby="waSheetTitle" aria-hidden="true">
+  <button class="wa-close" id="waClose" type="button" aria-label="Close">&#10005;</button>
+  <h2 id="waSheetTitle">Chat on WhatsApp</h2>
+  <p class="wa-ar ar" lang="ar">تواصل معنا على واتساب</p>
+  <p class="wa-num" id="waNum">+1 (763) 257-3857</p>
+  <p class="wa-status" id="waStatus" aria-live="polite">Number copied — paste it in WhatsApp.<span class="ar" lang="ar">تم نسخ الرقم — الصقه في واتساب</span></p>
+  <div class="wa-actions">
+    <a class="btn btn-wa" id="waOpen" href="whatsapp://send?phone=17632573857&amp;text=Hello%20Thinkbyte%20Tech%2C%20I%20want%20details%20about%20your%20POS%20software.">Open WhatsApp app</a>
+    <button class="btn btn-copy" id="waCopy" type="button">Copy number</button>
+  </div>
+  <p class="wa-help">If WhatsApp did not open, save this number in your contacts, then find Thinkbyte Tech in WhatsApp and send us a message. <span class="ar" lang="ar">إذا لم يفتح واتساب، احفظ الرقم في جهات الاتصال ثم ابحث عنا في واتساب.</span></p>
+</div>
+
+<script>
+  var SCREENS = {
+    restaurant: {
+      title: "Restaurant POS", badge: "TABLE 6 · DINE-IN", orderTitle: "Current order", pay: "Send to kitchen (KOT)",
+      menu: [["Grilled Chicken","OMR 3.500"],["Shuwa Plate","OMR 4.200"],["Mandi Rice","OMR 2.800"],["Fresh Juice","OMR 1.200"],["Mixed Grill","OMR 5.500"],["Kunafa","OMR 1.800"]],
+      lines: [["2 × Grilled Chicken","7.000"],["1 × Mandi Rice","2.800"],["2 × Fresh Juice","2.400"]],
+      total: "OMR 12.200"
+    },
+    coffee: {
+      title: "Coffee POS", badge: "CASHIER · COUNTER", orderTitle: "Order #106", pay: "Charge & print",
+      menu: [["Spanish Latte","OMR 1.800"],["Flat White","OMR 1.600"],["Karak Tea","OMR 0.600"],["Croissant","OMR 1.000"],["Iced Americano","OMR 1.400"],["Cheesecake","OMR 1.900"]],
+      lines: [["1 × Spanish Latte","1.800"],["1 × Croissant","1.000"],["1 × Karak Tea","0.600"]],
+      total: "OMR 3.400"
+    },
+    invoice: {
+      title: "Express Invoice", badge: "INVOICE · فاتورة", orderTitle: "New invoice", pay: "Save & print invoice",
+      menu: [["Rice 10kg","OMR 6.500"],["Cooking Oil 5L","OMR 4.900"],["Sugar 5kg","OMR 2.700"],["Tea 500g","OMR 1.850"],["Milk Powder","OMR 3.400"],["Flour 10kg","OMR 3.100"]],
+      lines: [["2 × Rice 10kg","13.000"],["1 × Cooking Oil 5L","4.900"],["VAT 5%","0.895"]],
+      total: "OMR 18.795"
+    }
+  };
+
+  function renderScreen(key){
+    var s = SCREENS[key];
+    document.getElementById("posTitle").textContent = s.title;
+    document.getElementById("posBadge").textContent = s.badge;
+    document.getElementById("posOrderTitle").textContent = s.orderTitle;
+    document.getElementById("posPay").textContent = s.pay;
+    document.getElementById("posTotal").textContent = s.total;
+    document.getElementById("posMenu").innerHTML = s.menu.map(function(m){
+      return '<div class="pos-item"><div class="n">' + m[0] + '</div><div class="p">' + m[1] + '</div></div>';
+    }).join("");
+    document.getElementById("posLines").innerHTML = s.lines.map(function(l){
+      return '<div class="pos-line"><span>' + l[0] + '</span><b>' + l[1] + '</b></div>';
+    }).join("");
+  }
+
+  var tabs = document.querySelectorAll(".pos-tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      renderScreen(tab.getAttribute("data-product"));
+    });
+  });
+  renderScreen("restaurant");
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* WhatsApp links: the host webview's CSP blocks navigating to wa.me
+     (net::ERR_BLOCKED_BY_CSP), so never send this frame there. Instead,
+     on click: copy the number, show it clearly in a sheet with
+     instructions, and try the whatsapp:// app scheme, which may bypass
+     the CSP. The wa.me href stays in the markup as a fallback for
+     right-click / copy-link and for browsers outside the webview. */
+  var WA_NUMBER_DISPLAY = "+1 (763) 257-3857";
+  var WA_NUMBER_PLAIN = "+17632573857";
+  var waSheet = document.getElementById("waSheet");
+  var waStatus = document.getElementById("waStatus");
+  var waOpen = document.getElementById("waOpen");
+  var waLastFocus = null;
+
+  function waSchemeUrl(waMeUrl){
+    var text = "";
+    try { text = new URL(waMeUrl).searchParams.get("text") || ""; } catch (e) {}
+    return "whatsapp://send?phone=17632573857" +
+      (text ? "&text=" + encodeURIComponent(text) : "");
+  }
+
+  function copyWaNumber(){
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = WA_NUMBER_PLAIN;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(WA_NUMBER_PLAIN).then(
+        function(){ return true; },
+        function(){ return fallback(); }
+      );
+    }
+    return Promise.resolve(fallback());
+  }
+
+  function showWaSheet(copied){
+    waStatus.innerHTML = copied
+      ? 'Number copied — paste it in WhatsApp.<span class="ar" lang="ar">تم نسخ الرقم — الصقه في واتساب</span>'
+      : 'Copy this number and paste it in WhatsApp.<span class="ar" lang="ar">انسخ هذا الرقم والصقه في واتساب</span>';
+    waSheet.classList.add("show");
+    waSheet.setAttribute("aria-hidden", "false");
+  }
+
+  function hideWaSheet(){
+    waSheet.classList.remove("show");
+    waSheet.setAttribute("aria-hidden", "true");
+    if (waLastFocus && waLastFocus.focus) waLastFocus.focus();
+  }
+
+  document.querySelectorAll('a[href^="https://wa.me/17632573857"]').forEach(function(link){
+    link.addEventListener("click", function(event){
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      waLastFocus = link;
+      var scheme = waSchemeUrl(link.href);
+      waOpen.href = scheme;
+      copyWaNumber().then(showWaSheet, function(){ showWaSheet(false); });
+      /* Try to open the WhatsApp app directly. Only on mobile, where the
+         scheme has a handler; on desktop the sheet + copied number is
+         the path, and a failed scheme navigation could error the page. */
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        setTimeout(function(){
+          try { window.location.assign(scheme); } catch (e) {}
+        }, 400);
+      }
+    });
+  });
+
+  document.getElementById("waCopy").addEventListener("click", function(){
+    copyWaNumber().then(showWaSheet, function(){ showWaSheet(false); });
+  });
+  document.getElementById("waClose").addEventListener("click", hideWaSheet);
+  document.addEventListener("keydown", function(event){
+    if (event.key === "Escape" && waSheet.classList.contains("show")) hideWaSheet();
+  });
+</script>
+</body>
+</html>
